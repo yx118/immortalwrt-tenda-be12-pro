@@ -50,6 +50,16 @@ case "$STAGE" in
         -e '/CONFIG_PACKAGE_luci-app-eqos-mtk/d' \
         "$base" > .config.base
     cat .config.base .config.delta > .config
+    # Disable PassWall / PassWall2 packages.
+    sed -i \
+      -e '/^CONFIG_PACKAGE_luci-app-passwall=/d' \
+      -e '/^CONFIG_PACKAGE_luci-app-passwall2=/d' \
+      -e '/^CONFIG_PACKAGE_luci-i18n-passwall/d' \
+      -e '/^CONFIG_PACKAGE_luci-i18n-passwall2/d' \
+      .config
+
+    # Enable OpenClash.
+    echo 'CONFIG_PACKAGE_luci-app-openclash=y' >> .config
     rm -f .config.base
 
     # Default LAN IP 192.168.1.1 -> 192.168.3.1.
