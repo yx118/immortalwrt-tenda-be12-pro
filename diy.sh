@@ -48,6 +48,8 @@ case "$STAGE" in
         -e '/CONFIG_PACKAGE_miniupnpd-nftables/d' \
         -e '/CONFIG_PACKAGE_luci-i18n-upnp-zh-cn/d' \
         -e '/CONFIG_PACKAGE_luci-app-eqos-mtk/d' \
+        -e '/CONFIG_PACKAGE_luci-app-openclash/d' \
+        -e '/CONFIG_PACKAGE_luci-app-run/d' \
         "$base" > .config.base
     cat .config.base .config.delta > .config
     rm -f .config.base
